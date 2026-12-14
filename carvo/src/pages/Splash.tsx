@@ -1,0 +1,3 @@
+import { useNavigate } from 'react-router-dom'; import { useAuth } from '../context/AuthContext'; import { useUI } from '../context/UIContext';
+export default function Splash() { const nav = useNavigate(); const { profile } = useAuth(); const { T } = useUI();
+  return <section className="center"><div className="bigl">CARVO</div><p style={{ fontSize: 18 }} className="mu">{T('سوق العربيات المستعملة بسعر عادل', 'Used cars at a fair price')}</p><p className="mu">{T('كل إعلان معاه تقييم سعر من السوق', 'Every listing comes with a market price check')}</p><div className="meter"><i style={{ insetInlineStart: 0, width: '70%' }} /></div><button className="btn" style={{ width: '100%' }} onClick={() => nav(profile ? '/' : '/login')}>{T('ابدأ', 'Start')}</button></section>; }
